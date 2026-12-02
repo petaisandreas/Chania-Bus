@@ -1,0 +1,69 @@
+:root {
+  --theme: #0985cb;
+  --bg: #f5f7f9;
+  --ink: #1b2733;
+  --muted: #7a8a99;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.app { display: flex; height: 100vh; }
+
+.sidebar {
+  width: 360px;
+  flex: 0 0 360px;
+  padding: 1rem 1.1rem;
+  overflow-y: auto;
+  background: #fff;
+  border-right: 1px solid #e3e9ee;
+}
+.sidebar h1 { font-size: 1.15rem; margin: 0; color: var(--theme); }
+.subtitle { margin: 0.1rem 0 1rem; color: var(--muted); font-size: 0.85rem; }
+
+.map-wrap { flex: 1; }
+.map { height: 100%; width: 100%; }
+
+.stop-search input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #d6dee5;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+.stop-list { list-style: none; margin: 0.5rem 0 1rem; padding: 0; max-height: 240px; overflow-y: auto; }
+.stop-list li {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.5rem 0.6rem; border-radius: 8px; cursor: pointer;
+}
+.stop-list li:hover { background: #eef4f9; }
+.stop-list li.active { background: var(--theme); color: #fff; }
+.stop-code { font-size: 0.75rem; opacity: 0.7; }
+
+.arrivals header { display: flex; justify-content: space-between; align-items: center; }
+.arrivals h2 { font-size: 1rem; margin: 0.4rem 0; }
+.arrivals button { border: none; background: #eef4f9; border-radius: 8px; width: 2rem; height: 2rem; cursor: pointer; }
+.arrivals ul { list-style: none; margin: 0.5rem 0; padding: 0; }
+.arrival {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 0.6rem; align-items: center;
+  padding: 0.55rem 0.4rem; border-bottom: 1px solid #eef2f5;
+}
+.badge { color: #fff; font-weight: 700; border-radius: 6px; padding: 0.15rem 0.5rem; font-size: 0.85rem; min-width: 2rem; text-align: center; }
+.route { font-size: 0.9rem; color: var(--ink); }
+.eta { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--theme); }
+.eta.blink { animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { opacity: 0.25; } }
+
+.muted { color: var(--muted); font-size: 0.85rem; }
+.error { color: #c0392b; font-size: 0.85rem; }
+.empty { color: var(--muted); padding: 1rem 0; }
+
+.bus-marker span {
+  display: block; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.25);
+}
